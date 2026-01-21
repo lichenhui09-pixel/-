@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026 火马迎新春 - 兴趣岛</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(to right, #A12822 0%, #C84030 50%, #E8A060 100%);
+        }
+
+        .container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* 首页 */
+        .start-view {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .logo-placeholder {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #A12822;
+            font-weight: bold;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+            line-height: 1.3;
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            letter-spacing: 4px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: #FFF;
+            margin-bottom: 60px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .start-button {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: 5px solid #FFF;
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #A12822;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* 奔跑阶段 */
+        .running-view {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stop-button {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 20px 50px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: 3px solid #FFF;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #A12822;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+            z-index: 10;
+            animation: buttonPulse 1.5s infinite;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.08); }
+        }
+
+        .horse-track {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .horse {
+            position: absolute;
+            width: 25vw;
+            height: 20vh;
+            background-image: url('horse-single.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+        }
+        
+        /* 不同颜色的马（通过滤镜调整色调）*/
+        .horse.h1 { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8)) hue-rotate(0deg) brightness(1.1); }
+        .horse.h2 { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8)) hue-rotate(30deg) brightness(1.2); }
+        .horse.h3 { filter: drop-shadow(0 0 20px rgba(255, 165, 0, 0.8)) hue-rotate(-20deg) brightness(1); }
+        .horse.h4 { filter: drop-shadow(0 0 20px rgba(255, 235, 59, 0.8)) hue-rotate(10deg) brightness(1.15); }
+        .horse.h5 { filter: drop-shadow(0 0 20px rgba(255, 100, 100, 0.8)) hue-rotate(-60deg) brightness(0.95); }
+
+        .horse.running {
+            animation: horseBounce 0.6s ease-in-out infinite, horseMove 10s linear infinite;
+        }
+
+        @keyframes horseBounce {
+            0%, 100% { transform: translateY(0); }
+            25% { transform: translateY(-25px); }
+            50% { transform: translateY(-8px); }
+            75% { transform: translateY(-18px); }
+        }
+
+        @keyframes horseMove {
+            0% { left: -30vw; }
+            100% { left: calc(100vw + 5vw); }
+        }
+
+        /* 结果页 */
+        .result-view {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .result-title {
+            font-size: 36px;
+            color: #FFD700;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .horses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 40px;
+        }
+
+        .horse-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #FFD700;
+            border-radius: 15px;
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: cardAppear 0.5s ease-out backwards;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.5) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .horse-icon {
+            width: 50px;
+            height: 40px;
+        }
+
+        .wish-text {
+            font-size: 16px;
+            color: #FFF;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .share-button {
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #A12822;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <div class="start-view" id="startView">
+            <div class="logo-placeholder">兴趣岛<br>APP<br>Logo</div>
+            <div class="title">2026<br>火马迎新春</div>
+            <div class="subtitle">万马奔福</div>
+            <button class="start-button" id="startButton">
+                一键策马<br>启好运
+            </button>
+        </div>
+
+        <!-- 奔跑阶段 -->
+        <div class="running-view" id="runningView">
+            <button class="stop-button" id="stopButton">点击领取好运</button>
+            <div class="horse-track" id="horseTrack"></div>
+        </div>
+
+        <!-- 结果页 -->
+        <div class="result-view" id="resultView">
+            <div class="result-title">🎊 马年好运已到 🎊</div>
+            <div class="horses-grid" id="horsesGrid"></div>
+            <button class="share-button" id="shareButton">领取我的马年好运签</button>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="background-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const wishes = [
+            '想走就走', '身体倍儿棒', '老友常聚', '睡眠自然醒',
+            '体检全过', '睡眠安稳', '心态平和', '全家健康',
+            '子女顺遂', '孙辈聪慧', '常伴团圆', '结识同好',
+            '兴趣精进', '余热生辉', '万事顺遂'
+        ];
+
+        const horseColors = [
+            { body: '#FFD700', mane: '#FFF', glow: '#FFE55C' },
+            { body: '#FFF', mane: '#FFD700', glow: '#FFF' },
+            { body: '#FFA500', mane: '#FF8C00', glow: '#FFD700' },
+            { body: '#FFEB3B', mane: '#FBC02D', glow: '#FFF' },
+            { body: '#FF6B6B', mane: '#C92A2A', glow: '#FF8888' }
+        ];
+
+        const startView = document.getElementById('startView');
+        const runningView = document.getElementById('runningView');
+        const resultView = document.getElementById('resultView');
+        const startButton = document.getElementById('startButton');
+        const stopButton = document.getElementById('stopButton');
+        const horseTrack = document.getElementById('horseTrack');
+        const horsesGrid = document.getElementById('horsesGrid');
+        const shareButton = document.getElementById('shareButton');
+        const bgMusic = document.getElementById('bgMusic');
+
+        let horsesArray = [];
+        let selectedWishes = [];
+
+        // 绘制真实的马
+        function drawRealHorse(canvas, colorConfig) {
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const w = canvas.width;
+            const h = canvas.height;
+            
+            // 光晕
+            const glow = ctx.createRadialGradient(w/2, h/2, 10, w/2, h/2, 50);
+            glow.addColorStop(0, colorConfig.glow + '60');
+            glow.addColorStop(1, 'transparent');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, w, h);
+            
+            // 身体渐变
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, colorConfig.mane);
+            grad.addColorStop(0.5, colorConfig.body);
+            grad.addColorStop(1, colorConfig.mane);
+            
+            ctx.fillStyle = grad;
+            ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+            ctx.lineWidth = 1.5;
+            ctx.lineCap = 'round';
+            
+            // 马身体
+            ctx.beginPath();
+            ctx.ellipse(75, 60, 40, 22, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            
+            // 马胸部
+            ctx.beginPath();
+            ctx.ellipse(48, 55, 18, 22, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            
+            // 马臀部
+            ctx.beginPath();
+            ctx.ellipse(105, 60, 18, 25, 0.3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            
+            // 马脖子
+            ctx.beginPath();
+            ctx.moveTo(43, 48);
+            ctx.quadraticCurveTo(33, 32, 28, 28);
+            ctx.lineTo(23, 32);
+            ctx.quadraticCurveTo(30, 42, 40, 53);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            
+            // 马头
+            ctx.beginPath();
+            ctx.ellipse(18, 28, 9, 12, -0.3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            
+            // 马鼻子
+            ctx.beginPath();
+            ctx.ellipse(12, 32, 5, 7, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // 马耳朵
+            ctx.beginPath();
+            ctx.moveTo(16, 19);
+            ctx.lineTo(13, 11);
+            ctx.lineTo(19, 17);
+            ctx.closePath();
+            ctx.fill();
+            
+            // 鬃毛
+            ctx.fillStyle = colorConfig.mane;
+            ctx.globalAlpha = 0.9;
+            for (let i = 0; i < 5; i++) {
+                ctx.beginPath();
+                const x = 20 + i * 4;
+                const y = 20 + i * 4;
+                ctx.moveTo(x, y);
+                ctx.quadraticCurveTo(x - 6, y - 12, x - 4, y - 20);
+                ctx.quadraticCurveTo(x + 2, y - 14, x + 2, y - 4);
+                ctx.closePath();
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            
+            // 尾巴
+            ctx.beginPath();
+            ctx.moveTo(115, 60);
+            ctx.quadraticCurveTo(130, 50, 132, 65);
+            ctx.quadraticCurveTo(130, 75, 127, 78);
+            ctx.quadraticCurveTo(123, 72, 117, 63);
+            ctx.closePath();
+            ctx.fill();
+            
+            // 四条腿（奔跑姿态）
+            ctx.fillStyle = grad;
+            
+            // 前腿1
+            ctx.save();
+            ctx.translate(52, 78);
+            ctx.rotate(-25 * Math.PI / 180);
+            ctx.fillRect(-3, 0, 6, 22);
+            ctx.translate(0, 22);
+            ctx.rotate(15 * Math.PI / 180);
+            ctx.fillRect(-2.5, 0, 5, 12);
+            ctx.restore();
+            
+            // 前腿2
+            ctx.save();
+            ctx.translate(63, 78);
+            ctx.rotate(20 * Math.PI / 180);
+            ctx.fillRect(-3, 0, 6, 20);
+            ctx.translate(0, 20);
+            ctx.rotate(-12 * Math.PI / 180);
+            ctx.fillRect(-2.5, 0, 5, 10);
+            ctx.restore();
+            
+            // 后腿1
+            ctx.save();
+            ctx.translate(90, 80);
+            ctx.rotate(30 * Math.PI / 180);
+            ctx.fillRect(-4, 0, 8, 25);
+            ctx.translate(0, 25);
+            ctx.rotate(-20 * Math.PI / 180);
+            ctx.fillRect(-3, 0, 6, 12);
+            ctx.restore();
+            
+            // 后腿2
+            ctx.save();
+            ctx.translate(103, 80);
+            ctx.rotate(-18 * Math.PI / 180);
+            ctx.fillRect(-4, 0, 8, 23);
+            ctx.translate(0, 23);
+            ctx.rotate(12 * Math.PI / 180);
+            ctx.fillRect(-3, 0, 6, 10);
+            ctx.restore();
+            
+            // 眼睛
+            ctx.fillStyle = '#000';
+            ctx.beginPath();
+            ctx.arc(16, 26, 2, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.fillStyle = '#FFF';
+            ctx.beginPath();
+            ctx.arc(17, 25, 0.8, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // 金色粒子
+            ctx.fillStyle = colorConfig.glow;
+            for (let i = 0; i < 10; i++) {
+                ctx.globalAlpha = Math.random() * 0.6 + 0.4;
+                ctx.beginPath();
+                ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 2 + 0.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+        }
+
+        // 开始游戏
+        startButton.addEventListener('click', () => {
+            bgMusic.play().catch(e => console.log('音乐播放失败'));
+            startView.classList.add('hidden');
+            runningView.style.display = 'block';
+            createHorses();
+        });
+
+        // 创建马匹（使用真实图片）
+        function createHorses() {
+            horseTrack.innerHTML = '';
+            horsesArray = [];
+            
+            for (let i = 0; i < 10; i++) {
+                const horseDiv = document.createElement('div');
+                horseDiv.className = `horse running h${(i % 5) + 1}`;
+                
+                horseDiv.style.top = `${8 + i * 8.5}%`;
+                const delay = Math.random() * 3;
+                horseDiv.style.animationDelay = `${delay}s, ${delay}s`;
+                const speed = 7 + Math.random() * 5;
+                horseDiv.style.animationDuration = `0.6s, ${speed}s`;
+                
+                horseTrack.appendChild(horseDiv);
+                horsesArray.push(horseDiv);
+            }
+            
+            console.log('创建了', horsesArray.length, '匹真实图片马');
+        }
+
+        // 停止游戏
+        stopButton.addEventListener('click', () => {
+            bgMusic.pause();
+            horsesArray.forEach(horse => {
+                horse.classList.remove('running');
+                horse.style.animation = 'none';
+            });
+            setTimeout(showResult, 500);
+        });
+
+        // 显示结果
+        function showResult() {
+            runningView.style.display = 'none';
+            resultView.style.display = 'flex';
+            
+            selectedWishes = [];
+            horsesGrid.innerHTML = '';
+            
+            for (let i = 0; i < 9; i++) {
+                const wish = wishes[Math.floor(Math.random() * wishes.length)];
+                selectedWishes.push(wish);
+                
+                const card = document.createElement('div');
+                card.className = 'horse-card';
+                card.style.animationDelay = `${i * 0.1}s`;
+                
+                const horseIcon = document.createElement('div');
+                horseIcon.className = 'horse-icon';
+                horseIcon.style.width = '50px';
+                horseIcon.style.height = '42px';
+                horseIcon.style.backgroundImage = 'url("horse-single.png")';
+                horseIcon.style.backgroundSize = 'contain';
+                horseIcon.style.backgroundPosition = 'center';
+                horseIcon.style.backgroundRepeat = 'no-repeat';
+                
+                const wishText = document.createElement('div');
+                wishText.className = 'wish-text';
+                wishText.textContent = wish;
+                
+                card.appendChild(horseIcon);
+                card.appendChild(wishText);
+                horsesGrid.appendChild(card);
+            }
+        }
+
+        // 分享
+        shareButton.addEventListener('click', () => {
+            alert('你的马年好运签：\n\n' + selectedWishes.join('、'));
+        });
+    </script>
+</body>
+</html>
